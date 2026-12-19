@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Angel Ceballos's Governance Lab: visual enterprise data governance frameworks, architecture decisions, and illustrative case studies.">
+<meta name="theme-color" content="#102e29">
+<title>Governance Lab | Angel Ceballos</title>
+<style>
+:root{--ink:#172925;--muted:#567069;--accent:#166353;--accent-dark:#104b40;--dark:#102e29;--light:#f8faf8;--line:#d2e1d9;--soft:#e8f2ed;--white:#fff;--warm:#f7eedc;--amber:#8b5c10;--danger:#963b2f;--danger-bg:#faeae5;--good:#1a654a;--max:1140px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--light);color:var(--ink);font:16px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}a{color:var(--accent);text-underline-offset:4px}button{font:inherit}a:focus-visible,button:focus-visible{outline:3px solid #d29236;outline-offset:4px}h1,h2,h3,h4,h5,p{margin-top:0}h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.035em;line-height:1.12}h1{font-size:clamp(46px,7vw,79px);margin-bottom:20px}h2{font-size:clamp(32px,4.5vw,48px);margin-bottom:13px}h3{font-size:21px;letter-spacing:-.025em;line-height:1.25;margin-bottom:10px}h4,h5{font-size:16px;margin-bottom:5px}p{margin-bottom:15px}code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em}
+.wrap{width:calc(100% - 64px);max-width:var(--max);margin:auto}.nav{background:#f8faf8f5;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:68px}.brand{white-space:nowrap;color:var(--ink);font-weight:750;text-decoration:none;letter-spacing:-.02em}.brand-mark{display:inline-grid;place-items:center;width:28px;height:28px;background:var(--dark);color:white;border-radius:50%;margin-right:8px;font-size:10px}.nav-links{display:flex;gap:20px;align-items:center}.nav-links a{font-size:13px;font-weight:650;color:var(--muted);text-decoration:none;white-space:nowrap}.nav-links a:hover{color:var(--accent)}.nav-links a.current{color:var(--accent-dark);border-bottom:2px solid var(--accent);padding:8px 0 6px;font-weight:750}.skip{position:absolute;top:5px;left:-9999px;background:white;padding:10px;z-index:99}.skip:focus{left:8px}
+.hero{background:var(--dark);color:white;padding:76px 0 65px}.hero-inner{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:60px}.eyebrow,.kicker{letter-spacing:.15em;text-transform:uppercase;font-size:11px;font-weight:750;margin-bottom:12px}.eyebrow{color:#9fdfc7}.kicker{color:var(--accent)}.hero p.lead{font-size:18px;color:#c3dcd1;max-width:620px;line-height:1.65}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.btn{display:inline-flex;gap:7px;align-items:center;text-decoration:none;padding:11px 15px;border-radius:6px;font-size:14px;font-weight:700}.btn.primary{background:#c1ecdb;color:#163d32}.btn.outline{border:1px solid #80a99a;color:white}.hero-trace{border:1px solid #608b7b;border-radius:12px;padding:24px;background:#193c34}.hero-trace .trace-label{font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:#a9d4c3;margin:0 0 12px}.trace-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #456a5c}.trace-row:last-child{border:0}.trace-row span{font-size:13px;color:#b9d6c8}.trace-row strong{font-size:15px;text-align:right}
+main section{padding:64px 0;border-bottom:1px solid var(--line)}main section.white,.case-study.white{background:white}
+main section.case-studies-group{padding:0;border:0}
+.case-overview{padding:58px 0 32px;background:white;border-bottom:1px solid var(--line)}
+.case-index{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.case-index a{display:flex;flex-direction:column;gap:5px;padding:16px 15px;border:1px solid var(--line);border-radius:8px;text-decoration:none;background:var(--light);color:var(--ink)}
+.case-index a:hover{background:var(--soft);border-color:#94c0ae}
+.case-index strong{font-size:14px;line-height:1.35}
+.case-index span{color:var(--muted);font-size:12px;line-height:1.5}
+.case-study{padding:58px 0;border-bottom:1px solid var(--line)}
+.case-title{font-family:Georgia,"Times New Roman",serif;font-size:clamp(28px,3.6vw,40px);font-weight:400;line-height:1.15;letter-spacing:-.035em;margin:0}
+.section-header{display:grid;grid-template-columns:1.25fr .75fr;gap:32px;align-items:end;margin-bottom:25px}.section-header p:last-child{color:var(--muted);margin:0;font-size:15px}.section-header h2{margin:0}.intro{color:var(--muted);max-width:800px}.panel{border:1px solid var(--line);background:#fff;border-radius:12px;padding:25px;min-width:0}.panel.dark{background:var(--dark);color:#fff;border-color:transparent}.panel.dark p{color:#c3dcd1}.panel-title{font-size:17px;margin-bottom:16px}.legend{display:flex;flex-wrap:wrap;gap:15px;color:var(--muted);font-size:12px;margin-top:16px}.legend span{display:flex;align-items:center;gap:6px}.swatch{width:10px;height:10px;border-radius:3px;background:var(--soft);border:1px solid #94c0ae}.swatch.alert{background:var(--danger-bg);border-color:#d69688}.swatch.evidence{background:var(--warm);border-color:#d4ad65}
+.framework{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:21px;margin:14px 0 20px}.node{border:1px solid #a6cbb9;border-radius:9px;background:var(--soft);padding:15px 13px;position:relative;min-width:0}.node strong{display:block;font-size:15px;line-height:1.3}.node small{display:block;line-height:1.45;color:#45645a;margin-top:8px;font-size:12px}.node .artifact{border-top:1px solid #bdd7c9;margin-top:10px;padding-top:9px;font-size:11px;color:#295d49;font-weight:650;line-height:1.4}.node:not(:last-child)::after{content:"→";position:absolute;right:-20px;top:38%;font-size:19px;color:var(--accent);font-weight:700}.evidence-rail{display:flex;align-items:center;gap:16px;flex-wrap:wrap;border-radius:7px;background:var(--warm);padding:12px 15px;color:#5c431b;font-size:13px}.evidence-rail strong{white-space:nowrap}.evidence-rail span{flex:1;min-width:150px}
+.case-label{display:inline-block;color:#46665c;font-size:12px;font-weight:700;letter-spacing:.04em;margin-bottom:16px}.problem-solution{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:20px}.problem{background:var(--danger-bg);border:1px solid #e2b6aa;border-radius:10px;padding:20px}.solution{background:var(--soft);border:1px solid #b6d3c6;border-radius:10px;padding:20px}.problem h4{color:var(--danger)}.solution h4{color:var(--good)}.problem p,.solution p{margin:0;font-size:14px}
+.flow-wrap{display:grid;gap:14px}.flow-line{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:23px;align-items:stretch}.flow-line.three{grid-template-columns:repeat(3,minmax(0,1fr))}.flow-node{border:1px solid #bcd5c9;background:#f3f8f5;border-radius:8px;min-height:120px;padding:14px;position:relative;display:flex;flex-direction:column;justify-content:space-between;min-width:0}.flow-node h5{font-size:15px;line-height:1.35}.flow-node p{color:var(--muted);font-size:12px;line-height:1.45;margin:0}.flow-node:not(:last-child)::after{content:"→";position:absolute;right:-22px;top:40%;color:var(--accent);font-size:20px;font-weight:750}.flow-node.fail{background:var(--danger-bg);border-color:#e2b6aa}.flow-node.fail h5{color:var(--danger)}.flow-node.gate{background:var(--warm);border-color:#d4ad65}.flow-node.gate h5{color:#74501c}.flow-node .role{border-top:1px solid #cfdfd5;padding-top:8px;margin-top:9px;font-size:11px;font-weight:650;color:#3d6959}.flow-node.fail .role{color:#7f3a2d;border-color:#e8c4ba}.flow-node.gate .role{color:#795924;border-color:#e0cca9}.flow-caption{display:flex;align-items:center;gap:9px;font-size:12px;text-transform:uppercase;font-weight:750;letter-spacing:.09em;color:var(--accent);margin:0}.flow-caption.warning{color:var(--danger)}.callout{margin-top:18px;background:var(--warm);border-left:3px solid #c18a31;padding:13px 15px;border-radius:0 6px 6px 0;font-size:14px;color:#58441f}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}.detail{border:1px solid var(--line);border-radius:10px;padding:21px;background:white}.detail h3,.detail h4{font-size:18px;margin-bottom:10px}.detail ul{margin:0;padding-left:19px;color:var(--muted);font-size:14px}.detail li+li{margin-top:6px}.detail p{font-size:14px;color:var(--muted);margin:0}
+.table-scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.45}th{text-align:left;font-weight:700;color:#244d41;background:#e8f2ed}td,th{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}td{color:#28423a}td:first-child{font-weight:650}table.money td:not(:first-child),table.money th:not(:first-child){text-align:right;white-space:nowrap}tr:last-child td{border-bottom:0}.badge{display:inline-block;font-size:11px;font-weight:750;border-radius:4px;background:var(--soft);color:var(--good);padding:4px 7px;line-height:1.2;white-space:nowrap}.badge.no{background:var(--danger-bg);color:var(--danger)}.badge.review{background:var(--warm);color:var(--amber)}.small{font-size:12px;color:var(--muted);margin:10px 0 0}
+.code-panel{padding:18px;border-radius:8px;background:#15392f;color:#e5f5ed;white-space:pre-wrap;font:13px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere;margin:0}.demo-controls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.demo-controls button{background:white;border:1px solid #a4c3b5;border-radius:6px;color:var(--accent-dark);padding:8px 12px;font-size:13px;font-weight:700;cursor:pointer}.demo-controls button[aria-pressed="true"]{background:var(--dark);color:white;border-color:var(--dark)}.demo-result{margin-top:14px;border-radius:7px;background:var(--danger-bg);padding:12px 15px;font-size:14px;color:var(--danger);font-weight:650}.demo-result.pass{background:var(--soft);color:var(--good)}.demo-result.review{background:var(--warm);color:var(--amber)}.demo-result p{margin:0}
+.claim-flow{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 14px}.claim-flow .flow-node{min-height:100px}.claim-flow .flow-node::after{display:none}.reconcile{display:grid;grid-template-columns:1fr 1.1fr 1fr;align-items:center;gap:16px}.reconcile .flow-node{min-height:110px}.reconcile .flow-node:not(:last-child)::after{right:-17px;font-size:16px}.money-result{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:18px 0}.money-result div{background:var(--soft);border-radius:7px;padding:12px 10px;text-align:center;border:1px solid #c2d9ce}.money-result strong{display:block;font-family:Georgia,serif;font-weight:400;font-size:25px;color:var(--good);line-height:1.1;white-space:nowrap}.money-result span{font-size:11px;line-height:1.2;color:var(--muted);display:block;margin-top:5px}
+.rule-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:12px}.rule{border-radius:8px;border:1px solid #bcd5c9;background:#f3f8f5;padding:16px}.rule h4{font-size:16px;margin-bottom:7px}.rule p{color:var(--muted);font-size:13px;margin:0}.rule .badge{margin-bottom:12px}.rule.dynamic{transition:background .2s,border-color .2s}.rule.dynamic.flagged{background:var(--warm);border-color:#d4ad65}.rule.dynamic.confirmed{background:var(--soft);border-color:#a6cbb9}.rule.dynamic.alerted{background:var(--danger-bg);border-color:#e2b6aa}
+.related{margin-top:17px;display:flex;gap:18px;flex-wrap:wrap}.related a{font-weight:700;font-size:14px;text-decoration:none}.related a:hover{text-decoration:underline}.foot{background:var(--dark);color:white;padding:38px 0}.foot .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.foot strong{font-family:Georgia,serif;font-size:25px;font-weight:400}.foot span{font-size:13px;display:block;color:#c3dcd1}.foot a{color:#d2eddf;font-weight:650;text-decoration:none}
+@media(max-width:960px){.nav-links{gap:12px}.nav-links a{font-size:12px}.hero-inner{gap:30px}.framework{gap:15px}.node:not(:last-child)::after{right:-15px;font-size:15px}.node{padding:11px}.flow-line{gap:17px}.flow-node:not(:last-child)::after{right:-17px;font-size:16px}}
+@media(max-width:740px){.wrap{width:calc(100% - 36px)}.nav-inner{flex-wrap:wrap;justify-content:space-between;gap:9px;padding:12px 0}.nav-links{max-width:100%;overflow-x:auto;padding-bottom:4px}.hero{padding:44px 0}.hero-inner,.section-header,.problem-solution,.cols{grid-template-columns:1fr;gap:16px}.hero-trace{padding:18px}main section{padding:44px 0}.case-study{padding:44px 0}.case-overview{padding:40px 0 25px}.case-index{grid-template-columns:1fr 1fr}.framework{grid-template-columns:1fr;gap:18px}.node:not(:last-child)::after{right:auto;left:48%;top:auto;bottom:-21px;transform:rotate(90deg)}.flow-line,.flow-line.three{grid-template-columns:1fr;gap:18px}.flow-node{min-height:0}.flow-node:not(:last-child)::after{right:auto;left:48%;top:auto;bottom:-21px;transform:rotate(90deg)}.panel{padding:18px}.money-result{grid-template-columns:1fr 1fr}.reconcile{grid-template-columns:1fr;gap:18px}.reconcile .flow-node{min-height:0}.reconcile .flow-node:not(:last-child)::after{right:auto;left:48%;top:auto;bottom:-21px;transform:rotate(90deg)}.rule-grid{grid-template-columns:1fr;gap:9px}}
+@media(max-width:430px){.case-index{grid-template-columns:1fr}.claim-flow{grid-template-columns:1fr}.nav-links{gap:13px}.hero h1{font-size:44px}.hero p.lead{font-size:16px}.panel{padding:14px}.money-result strong{font-size:22px}.evidence-rail{display:block}.evidence-rail strong{display:block}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rule.dynamic{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+<div class="wrap nav-inner">
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">AC</span>Angel Ceballos</a>
+  <nav class="nav-links" aria-label="Main site navigation">
+    <a href="index.html">Professional Portfolio</a>
+    <a class="current" href="governance-lab.html" aria-current="page">Governance Lab</a>
+  </nav>
+</div>
+</header>
+<div class="hero">
+<div class="wrap hero-inner">
+  <div>
+    <p class="eyebrow">Governance lab</p>
+    <h1>Follow the decision,<br>not just the data.</h1>
+    <p class="lead">Governance is not a separate layer of documentation. It is how decisions are defined, owned, enforced, traced, and improved across real systems.</p>
+    <div class="hero-actions"><a class="btn primary" href="#framework">Explore the framework ↓</a><a class="btn outline" href="#case-studies">Explore case studies ↓</a></div>
+  </div>
+  <div class="hero-trace" aria-label="Five questions for defensible decisions">
+    <p class="trace-label">The anatomy of a defensible decision</p>
+    <div class="trace-row"><span>What was known?</span><strong>Evidence</strong></div>
+    <div class="trace-row"><span>Who defined the rule?</span><strong>Ownership</strong></div>
+    <div class="trace-row"><span>How was it applied?</span><strong>Control</strong></div>
+    <div class="trace-row"><span>Why did the action happen?</span><strong>Decision lineage</strong></div>
+    <div class="trace-row"><span>Did it achieve the intended outcome?</span><strong>Accountability</strong></div>
+  </div>
+</div>
+</div>
+<main id="main">
+<section id="framework">
+<div class="wrap">
+  <div class="section-header"><div><p class="kicker">Governance operating model</p><h2>From definition to evidence</h2></div><p>A practical framework for connecting business policy to technical controls and evidence. Each stage produces something the next stage can use.</p></div>
+  <div class="panel">
+    <h3 class="panel-title">The governance control lifecycle</h3>
+    <div class="framework" aria-label="Five-stage governance lifecycle">
+      <div class="node"><strong>Define</strong><small>What does the business mean? What outcome is intended?</small><div class="artifact">Output: business rule &amp; metric definition</div></div>
+      <div class="node"><strong>Assign</strong><small>Who owns the definition, data, decision and exception?</small><div class="artifact">Output: owner &amp; decision rights</div></div>
+      <div class="node"><strong>Implement</strong><small>Where is the rule enforced in the system or workflow?</small><div class="artifact">Output: versioned control &amp; test</div></div>
+      <div class="node"><strong>Observe</strong><small>What evidence shows when and why the decision occurred?</small><div class="artifact">Output: trace &amp; exception record</div></div>
+      <div class="node"><strong>Improve</strong><small>Is the outcome right? What must change if it is not?</small><div class="artifact">Output: remediation &amp; revised rule</div></div>
+    </div>
+    <div class="evidence-rail"><strong>Evidence across every stage</strong><span>Business definition · Version · Accountable owner · Source record · Decision · Outcome · Review</span></div>
+  </div>
+  <div class="cols">
+    <div class="detail"><h3>Architecture expectations</h3><ul><li>Authoritative ownership for each decision and dataset.</li><li>Controls placed at the boundary where failure matters.</li><li>Versioned contracts, reproducible tests and exception routes.</li></ul></div>
+    <div class="detail"><h3>Operational expectations</h3><ul><li>Identify where responsibilities change across teams.</li><li>Retain enough evidence to reconstruct the decision.</li><li>Review both control performance and business outcomes.</li></ul></div>
+  </div>
+</div>
+</section>
+<section id="case-studies" class="case-studies-group">
+<div class="case-overview">
+  <div class="wrap">
+    <div class="section-header">
+      <div><p class="kicker">Applied governance</p><h2>Case studies</h2></div>
+      <p>Four visual investigations showing how data governance affects customer outcomes, system reliability, financial reconciliation, and decision risk.</p>
+    </div>
+    <nav class="case-index" aria-label="Case studies in the Governance Lab">
+      <a href="#customer"><strong>Supply chain &amp; distribution</strong><span>Customer outcomes and compatibility controls ↓</span></a>
+      <a href="#contracts"><strong>Data integration</strong><span>Executable data contracts and validation ↓</span></a>
+      <a href="#claims"><strong>Healthcare</strong><span>Claims and remittance reconciliation ↓</span></a>
+      <a href="#label-lab"><strong>Decision governance</strong><span>Risk classification and evidence ↓</span></a>
+    </nav>
+  </div>
+</div>
+<article id="customer" class="case-study">
+<div class="wrap">
+  <div class="section-header"><div><p class="kicker">Supply chain &amp; distribution</p><h3 class="case-title">Accurate data. Wrong customer outcome.</h3></div><p>An illustrative commercial roofing order shows how a correct product record and a successful fulfillment process can still fail the customer.</p></div>
+  <p class="case-label">Illustrative business scenario · fictional products and rules</p>
+  <div class="problem-solution">
+    <div class="problem"><h4>The problem</h4><p>Every ordered SKU exists, quantities are valid, stock is available, and fulfillment succeeds. But the selected components are not compatible as a complete system.</p></div>
+    <div class="solution"><h4>The governance objective</h4><p>Define and enforce completeness and compatibility rules before the order is accepted, so the business outcome is considered alongside data accuracy.</p></div>
+  </div>
+  <div class="panel flow-wrap">
+    <p class="flow-caption warning">Without a cross-domain decision control</p>
+    <div class="flow-line" aria-label="Before: product catalog, order, fulfillment, incomplete installation">
+      <div class="flow-node"><div><h5>Product catalog</h5><p>Every SKU exists and attributes are valid.</p></div><div class="role">Product data owner</div></div>
+      <div class="flow-node"><div><h5>Order entry</h5><p>Quantity and price pass validation.</p></div><div class="role">Order owner</div></div>
+      <div class="flow-node"><div><h5>Fulfillment</h5><p>Correct selected items are shipped.</p></div><div class="role">Fulfillment owner</div></div>
+      <div class="flow-node fail"><div><h5>Installation fails</h5><p>Required compatible component is missing.</p></div><div class="role">Customer outcome</div></div>
+    </div>
+    <p class="flow-caption">With a governed compatibility decision</p>
+    <div class="flow-line" aria-label="After: product data, compatibility rule, order gate and complete installation">
+      <div class="flow-node"><div><h5>Product data</h5><p>Supported systems and dependency attributes.</p></div><div class="role">Authoritative product attributes</div></div>
+      <div class="flow-node gate"><div><h5>Compatibility rule</h5><p>Evaluate the required components together.</p></div><div class="role">Rule owner · versioned rule</div></div>
+      <div class="flow-node"><div><h5>Order decision</h5><p>Accept a compatible set or route exceptions.</p></div><div class="role">Order decision owner</div></div>
+      <div class="flow-node"><div><h5>Customer outcome</h5><p>Order is aligned to the installation requirement.</p></div><div class="role">Business outcome owner</div></div>
+    </div>
+    <div class="legend"><span><i class="swatch"></i> Valid governed step</span><span><i class="swatch alert"></i> Failed outcome</span><span><i class="swatch evidence"></i> Explicit decision rule</span></div>
+  </div>
+  <div class="cols">
+    <div class="detail"><h4>Ownership &amp; enforcement</h4><ul><li>Product owns compatibility attributes; commercial operations owns the completeness rule.</li><li>Order entry enforces the rule before acceptance, not after shipment.</li><li>Overrides require a documented reason and accountable reviewer.</li></ul></div>
+    <div class="detail"><h4>What to measure</h4><ul><li>Compatibility-related returns and incomplete installations.</li><li>Rule exceptions and time to resolution.</li><li>Order completion and customer outcome, not merely shipment success.</li></ul></div>
+  </div>
+  <div class="related"><a href="https://github.com/QuantumBioPhoton/ecommerce-wholesale-distribution-dataform" target="_blank" rel="noopener noreferrer">Related: wholesale distribution data modeling ↗</a></div>
+</div>
+</article>
+<article id="contracts" class="case-study white">
+<div class="wrap">
+  <div class="section-header"><div><p class="kicker">Integration &amp; data governance</p><h3 class="case-title">Contracts as executable controls</h3></div><p>Prevent silent upstream changes from becoming downstream inaccuracies. The example uses an intentionally simplified order-event contract.</p></div>
+  <p class="case-label">Illustrative technical design · synthetic events</p>
+  <div class="panel">
+    <h4 class="panel-title">An event is not ready for consumption until its contract is evaluated.</h4>
+    <div class="flow-line" aria-label="Producer to contract gate to consumer to evidence">
+      <div class="flow-node"><div><h5>Producer</h5><p>Emits a versioned order event.</p></div><div class="role">Producer owns schema</div></div>
+      <div class="flow-node gate"><div><h5>Contract gate</h5><p>Checks type, required fields and semantic rules.</p></div><div class="role">Versioned contract test</div></div>
+      <div class="flow-node"><div><h5>Consumer</h5><p>Accepts passing events; failures go to quarantine.</p></div><div class="role">Consumer owns usage</div></div>
+      <div class="flow-node"><div><h5>Evidence</h5><p>Record rule, validation, decision and exception.</p></div><div class="role">Traceable enforcement</div></div>
+    </div>
+    <div class="callout"><strong>Enforcement path:</strong> Pass → publish to the consumer. Fail → quarantine the event, preserve its original payload, and route remediation to the responsible owner.</div>
+  </div>
+  <div class="cols">
+    <div class="detail">
+      <h4>Inspect the contract</h4>
+      <p style="margin-bottom:12px">This example requires a nonempty order ID, a positive integer quantity and a supported event type.</p>
+      <pre class="code-panel">order_id: string, required
+quantity: integer, &gt; 0
+event_type: "OrderCreated"
+contract_version: 1.2</pre>
+    </div>
+    <div class="detail">
+      <h4>Test a synthetic event</h4>
+      <div class="demo-controls" id="contract-controls" aria-label="Select event example">
+        <button type="button" data-contract="valid" aria-pressed="false">Valid event</button>
+        <button type="button" data-contract="type" aria-pressed="true">Type mismatch</button>
+        <button type="button" data-contract="missing" aria-pressed="false">Missing ID</button>
+      </div>
+      <pre id="contract-payload" class="code-panel">{
+  "order_id": "EX-1042",
+  "quantity": "4",
+  "event_type": "OrderCreated"
+}</pre>
+      <div id="contract-result" class="demo-result" role="status" aria-live="polite">QUARANTINED · quantity: expected integer, received string.</div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:18px">
+    <h4 class="panel-title">Sample evidence record</h4>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Event</th><th>Contract version</th><th>Validation result</th><th>Decision</th><th>Accountability</th></tr></thead>
+      <tbody id="contract-evidence"><tr><td>EX-1042</td><td>1.2</td><td>Type mismatch</td><td><span class="badge no">Quarantine</span></td><td>Producer owner</td></tr></tbody>
+    </table></div>
+  </div>
+  <div class="related"><a href="https://github.com/QuantumBioPhoton/automated-data-contract-enforcement" target="_blank" rel="noopener noreferrer">Related: automated data contract enforcement repository ↗</a></div>
+</div>
+</article>
+<article id="claims" class="case-study">
+<div class="wrap">
+  <div class="section-header"><div><p class="kicker">Healthcare data engineering</p><h3 class="case-title">Reconcile the decision, not just the totals.</h3></div><p>A simplified claim-to-remittance example demonstrating reconciliation, traceability and exception ownership. All amounts and identifiers are synthetic.</p></div>
+  <p class="case-label">Illustrative healthcare design · no patient information</p>
+  <div class="panel">
+    <h4 class="panel-title">Claim lifecycle and reconciliation boundary</h4>
+    <div class="claim-flow">
+      <div class="flow-node"><div><h5>837 · Healthcare claim</h5><p>Claim and service-line identifiers, billed amounts and submitted services.</p></div><div class="role">Submission record</div></div>
+      <div class="flow-node"><div><h5>835 · Remittance advice</h5><p>Payment, adjustment information and payer adjudication references.</p></div><div class="role">Remittance record</div></div>
+    </div>
+    <div class="reconcile">
+      <div class="flow-node"><div><h5>Normalize &amp; align</h5><p>Retain raw records and map candidate claim/line identifiers.</p></div></div>
+      <div class="flow-node gate"><div><h5>Reconciliation gate</h5><p>Evaluate matching, permitted adjustments and duplicate/reversal scenarios.</p></div></div>
+      <div class="flow-node"><div><h5>Decision &amp; evidence</h5><p>Reconciled records progress; ambiguous items enter exception review.</p></div></div>
+    </div>
+    <div class="money-result" aria-label="Billed 1250 dollars equals payment of 700, adjustment of 350, and patient responsibility of 200">
+      <div><strong>$1,250</strong><span>Billed</span></div><div><strong>$700</strong><span>Payer payment</span></div><div><strong>$350</strong><span>Adjustment</span></div><div><strong>$200</strong><span>Patient responsibility</span></div>
+    </div>
+    <p class="small">Simplified example: $700 + $350 + $200 = $1,250. Real claims may include other adjustment categories, multiple remittances, reversals or payer-specific rules.</p>
+  </div>
+  <div class="panel" style="margin-top:18px">
+    <h4 class="panel-title">Example exception routing</h4>
+    <div class="table-scroll">
+    <table><thead><tr><th>Record</th><th>Record-level observation</th><th>Disposition</th><th>Review responsibility</th></tr></thead>
+    <tbody>
+      <tr><td>EX-C101</td><td>Expected claim and remittance match; amounts balance.</td><td><span class="badge">Reconciled</span></td><td>Automated control</td></tr>
+      <tr><td>EX-C102</td><td>Remittance is received with no unambiguous claim match.</td><td><span class="badge review">Unmatched</span></td><td>Reconciliation analyst</td></tr>
+      <tr><td>EX-C103</td><td>Repeated payment reference suggests a possible duplicate.</td><td><span class="badge no">Hold for review</span></td><td>Payment operations</td></tr>
+    </tbody></table>
+    </div>
+  </div>
+  <div class="cols">
+    <div class="detail"><h4>Critical controls</h4><ul><li>Preserve immutable source records and claim/remittance relationships.</li><li>Separate detection from disposition: possible duplicates require review.</li><li>Version adjudication and reconciliation rules; account for corrections and reversals.</li></ul></div>
+    <div class="detail"><h4>Evidence to retain</h4><ul><li>Source event references, rule version, match decision and reason.</li><li>Reconciliation status and exception ownership.</li><li>Historical changes with timestamps and approved remediation.</li></ul></div>
+  </div>
+  <div class="related"><a href="https://github.com/QuantumBioPhoton/healthcare-claims-reconciliation-engine" target="_blank" rel="noopener noreferrer">Related: healthcare claims reconciliation engine ↗</a></div>
+</div>
+</article>
+<article id="label-lab" class="case-study white">
+<div class="wrap">
+  <div class="section-header"><div><p class="kicker">Decision governance &amp; security</p><h3 class="case-title">When a label becomes a decision.</h3></div><p>Inspired by the BSides RDU 2026 session, this demonstration separates a factual observation from risk interpretation and enforcement.</p></div>
+  <p class="case-label">Illustrative exercise · simplified policy logic</p>
+  <div class="panel">
+    <h4 class="panel-title">Observed fact: a user sends 400 files to a personal email address.</h4>
+    <p class="intro">Identical activity may lead to different outcomes when the business context or rule evidence changes. Select a scenario to see how the controls respond in this simplified exercise.</p>
+    <div class="demo-controls" id="risk-controls" aria-label="Choose evidence context">
+      <button type="button" data-risk="unknown" aria-pressed="true">Context unknown</button>
+      <button type="button" data-risk="authorized" aria-pressed="false">Authorized, nonrestricted data</button>
+      <button type="button" data-risk="restricted" aria-pressed="false">Confirmed restricted data</button>
+    </div>
+    <div class="rule-grid">
+      <div id="risk-abnormal" class="rule dynamic flagged"><span class="badge review" id="abnormal-status">Review</span><h4>Abnormal</h4><p id="abnormal-reason">No established baseline or authorization context is available.</p></div>
+      <div id="risk-high" class="rule dynamic flagged"><span class="badge review" id="high-status">Unresolved</span><h4>High risk</h4><p id="high-reason">Sensitivity, destination authorization and impact require verification.</p></div>
+      <div id="risk-violation" class="rule dynamic flagged"><span class="badge review" id="violation-status">Undetermined</span><h4>Policy violation</h4><p id="violation-reason">A policy, applicability and evidence of a breach must be established.</p></div>
+    </div>
+    <div id="risk-outcome" class="demo-result review" role="status" aria-live="polite">Next action: preserve evidence; verify policy, sensitivity and authorization before deciding.</div>
+    <p class="small">This deliberately simplified educational exercise is not a production security policy. Actual organizations define thresholds, authorized channels, review procedures and escalation rules for their context.</p>
+  </div>
+  <div class="cols">
+    <div class="detail"><h4>Prevent definition drift</h4><ul><li>Define each label independently and specify the evidence required.</li><li>Distinguish abnormality from material risk and confirmed policy violations.</li><li>Test interpretations across teams using the same scenario.</li></ul></div>
+    <div class="detail"><h4>Make the decision defensible</h4><ul><li>Capture the rule version, facts, context and rationale.</li><li>Assign escalation and review responsibilities.</li><li>Measure disagreement and avoid unsupported enforcement.</li></ul></div>
+  </div>
+  <div class="related"><a href="https://bsides-rdu-2026.sessionize.com/session/1273046" target="_blank" rel="noopener noreferrer">Related presentation: Abnormal Until Proven Otherwise ↗</a></div>
+</div>
+</article>
+</section>
+</main>
+<footer class="foot"><div class="wrap"><div><strong>Angel Ceballos · Governance Lab</strong><span>Illustrative designs, not representations of proprietary employer systems.</span></div><a href="index.html">Return to professional portfolio ←</a></div></footer>
+<script>
+const exampleEvents = {
+ valid:{payload:{order_id:"EX-1042",quantity:4,event_type:"OrderCreated"},message:"ACCEPTED · all contract checks passed.",decision:"Accept",badge:"",id:"EX-1042",result:"Pass",owner:"Consumer owner"},
+ type:{payload:{order_id:"EX-1042",quantity:"4",event_type:"OrderCreated"},message:"QUARANTINED · quantity: expected integer, received string.",decision:"Quarantine",badge:"no",id:"EX-1042",result:"Type mismatch",owner:"Producer owner"},
+ missing:{payload:{quantity:4,event_type:"OrderCreated"},message:"QUARANTINED · order_id is required but missing.",decision:"Quarantine",badge:"no",id:"No order ID supplied",result:"Missing field",owner:"Producer owner"}
+};
+const contractControls = Array.from(document.querySelectorAll("#contract-controls button"));
+function setContract(key){
+ const d=exampleEvents[key]; if(!d)return;
+ contractControls.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.contract===key)));
+ document.getElementById("contract-payload").textContent=JSON.stringify(d.payload,null,2);
+ const result=document.getElementById("contract-result");result.textContent=d.message;result.className="demo-result"+(key==="valid"?" pass":"");
+ const row=document.createElement("tr");
+ [d.id,"1.2",d.result,d.decision,d.owner].forEach((value,i)=>{const td=document.createElement("td");if(i===3){const badge=document.createElement("span");badge.className="badge "+d.badge;badge.textContent=value;td.appendChild(badge)}else td.textContent=value;row.appendChild(td)});
+ document.getElementById("contract-evidence").replaceChildren(row);
+}
+contractControls.forEach(b=>b.addEventListener("click",()=>setContract(b.dataset.contract)));
+const riskScenarios={
+ unknown:{cards:[["Review","No established baseline or authorization context is available.","review","flagged"],["Unresolved","Sensitivity, destination authorization and impact require verification.","review","flagged"],["Undetermined","A policy, applicability and evidence of a breach must be established.","review","flagged"]],outcome:"Next action: preserve evidence; verify policy, sensitivity and authorization before deciding.",state:"review"},
+ authorized:{cards:[["Not established","The transfer was authorized and a baseline is still needed to assess abnormality.","review","flagged"],["No high-risk trigger","The illustrative rule finds no restricted data and a documented authorization.","","confirmed"],["Not established","The stipulated transfer authorization satisfies the simplified policy.","","confirmed"]],outcome:"Next action: record the authorization and classification; no enforcement is indicated by this illustrative rule.",state:"pass"},
+ restricted:{cards:[["Review","Volume and context still need a baseline; a violation does not establish abnormality by itself.","review","flagged"],["Triggered","Confirmed restricted data was sent to a disallowed external destination under the stipulated rule.","no","alerted"],["Established in scenario","The example assumes an applicable policy prohibits this transfer and the supporting evidence is confirmed.","no","alerted"]],outcome:"Next action: escalate to the accountable security review process, preserve evidence and determine proportionate remediation.",state:""}
+};
+const riskControls=Array.from(document.querySelectorAll("#risk-controls button"));
+function setRisk(key){
+ const d=riskScenarios[key];if(!d)return;
+ riskControls.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.risk===key)));
+ ["abnormal","high","violation"].forEach((name,i)=>{const [status,reason,badge,cls]=d.cards[i];
+  const card=document.getElementById("risk-"+name);card.className="rule dynamic "+cls;
+  const flag=document.getElementById(name+"-status");flag.textContent=status;flag.className="badge "+badge;
+  document.getElementById(name+"-reason").textContent=reason;
+ });
+ const outcome=document.getElementById("risk-outcome");outcome.textContent=d.outcome;outcome.className="demo-result "+d.state;
+}
+riskControls.forEach(b=>b.addEventListener("click",()=>setRisk(b.dataset.risk)));
+</script>
+</body>
+</html>
